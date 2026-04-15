@@ -1,27 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:belanja/models/item.dart';
+import 'package:go_router/go_router.dart';  
 
 class ItemPage extends StatelessWidget {
-  const ItemPage({super.key});
+  final Item item;
+  const ItemPage({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
-    final itemArgs = ModalRoute.of(context)!.settings.arguments as Item;
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Shopping List'),
       ),
-      body: SingleChildScrollView( // Mencegah error overflow jika layar kecil
+      body: SingleChildScrollView( 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Menampilkan Foto Produk
-            Image.network(
-              itemArgs.images,
-              width: double.infinity,
-              height: 300,
-              fit: BoxFit.cover,
+            Hero(
+              tag: item.name,
+              child: Image.network(
+                item.images,
+                width: double.infinity,
+                height: 300,
+                fit: BoxFit.cover,
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(16.0),
@@ -30,14 +32,14 @@ class ItemPage extends StatelessWidget {
                 children: [
                   // Nama Produk
                   Text(
-                    itemArgs.name,
+                    item.name,
                     style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   
                   // Harga Produk
                   Text(
-                    'Rp ${itemArgs.price}',
+                    'Rp ${item.price}',
                     style: const TextStyle(fontSize: 22, color: Colors.deepOrange, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 16),
@@ -48,12 +50,12 @@ class ItemPage extends StatelessWidget {
                       const Icon(Icons.star, color: Colors.amber, size: 24),
                       const SizedBox(width: 4),
                       Text(
-                        itemArgs.rating.toString(),
+                        item.rating.toString(),
                         style: const TextStyle(fontSize: 18),
                       ),
                       const SizedBox(width: 20),
                       Text(
-                        'Stok Tersedia: ${itemArgs.stock}',
+                        'Stok Tersedia: ${item.stock}',
                         style: const TextStyle(fontSize: 16, color: Colors.grey),
                       ),
                     ],
